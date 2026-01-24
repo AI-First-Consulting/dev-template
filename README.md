@@ -1,143 +1,195 @@
 # venture-template
 
-Fork this repo when building a start-up for the venture
+A production-ready startup template optimized for Next.js + Supabase + Vercel with AI-assisted development in mind.
+
+## Features
+
+- **Code Quality**: ESLint + Prettier with auto-fix on commit
+- **Type Safety**: TypeScript strict mode
+- **Testing**: Vitest + React Testing Library
+- **CI/CD**: GitHub Actions for PR validation
+- **Git Workflow**: Husky hooks + commitlint for consistent commits
+- **Versioning**: Changesets for semantic versioning
+- **Security**: Gitleaks secret scanning on every commit
+- **AI-Ready**: CLAUDE.md + AGENTS.md for AI coding assistants
 
 ## Quick Start
 
-1. Fork this repository for your new project
-2. Clone your fork: `git clone <your-fork-url>`
-3. Install dependencies: `pnpm install`
-4. Create a `dev` branch: `git checkout -b dev`
-5. Set up your environment files (`.env.local`)
-6. Start building!
-
-The repository includes pre-configured Git hooks and commit linting to maintain code quality and consistent Git history.
-
-## Repository Rules
-
-### Git Branching
-
-`main` is a protected branch, there will be no auto-pushing or merging into main without a PR from a separate branch.
-For consistency we will be utilizing `dev` branch which will mirror `main`, and you may create your branches from `dev`.
-Only `dev` will be merged onto `main`.
-
-### PR consistency
-
-One logical change/feature per PR; aim for small, documented and identifiable diffs.
-Branch from latest `dev`; rebase/merge frequently to avoid long-lived divergence.
-Include: summary, motivation, screenshots for UI, and checklist (tests added/updated, breaking changes noted).
-
-For each function or feature, write a small paragraph explaining what the purpose it serves, if there are any test cases
-associated with it and supplementary images if it applies.
-
-### Commit Style
-
-(feat:, fix:, chore:, refactor:) to support automated changelogs and release notes.
-This is built into the template of this project, ensure to include this for any coding Agent you use.
-Squash noisy WIP commits before merge to keep history meaningful
-
-`commit-message` formatting are auto managed by husky, however, if you are working on a non **JS/NODE** projects,
-you may place the following code snippet in `.git/hooks/commit-message`
-
 ```bash
-#!/bin/bash
-commit_msg=$(cat "$1")
+# 1. Fork and clone this repository
+git clone <your-fork-url>
+cd venture-template
 
-if ! echo "$commit_msg" | grep -qE "^(feat|fix|docs|style|refactor|test|chore)(\(.+\))?: .{1,50}"; then
-    echo "❌ Commit message must follow format: type(scope): description"
-    echo "   Types: feat, fix, docs, style, refactor, test, chore"
-    exit 1
-fi
-```
-
-## Project Setup
-
-This template is pre-configured with essential development tooling and is optimized for Next.js + Supabase + Vercel deployments.
-
-### Included Tooling
-
-- **Husky**: Git hooks for automated checks
-- **Commitlint**: Enforces conventional commit messages
-- **Lint-staged**: Runs linters on staged files before commit
-- **Prettier**: Code formatting
-
-### Package Manager
-
-This project uses `pnpm` for dependency management. If you don't have it installed:
-
-```bash
-npm install -g pnpm
-```
-
-After cloning, run:
-
-```bash
+# 2. Install dependencies (requires pnpm)
 pnpm install
+
+# 3. Create dev branch
+git checkout -b dev
+
+# 4. Start building!
 ```
 
-### Environment Setup
+## Commands
 
-When setting up a new project from this template:
+| Command              | Description                 |
+| -------------------- | --------------------------- |
+| `pnpm install`       | Install dependencies        |
+| `pnpm lint`          | Run ESLint + Prettier check |
+| `pnpm lint:fix`      | Auto-fix lint issues        |
+| `pnpm type-check`    | Run TypeScript validation   |
+| `pnpm test`          | Run unit tests              |
+| `pnpm test:watch`    | Run tests in watch mode     |
+| `pnpm test:coverage` | Generate coverage report    |
+| `pnpm changeset`     | Create version changeset    |
+| `pnpm secrets:scan`  | Scan codebase for secrets   |
 
-1. Create your environment files (`.env.local`, `.env.development.local`, etc.)
-2. Add your Supabase credentials and API keys
-3. Configure Vercel project settings for deployments
+## Git Workflow
 
-All environment files are already included in `.gitignore` for security.
+### Branching Strategy
 
-### Git Ignore Configuration
+```
+main (protected)
+  └── dev (integration)
+       ├── feat/feature-name
+       ├── fix/bug-description
+       └── chore/task-description
+```
 
-The `.gitignore` file is pre-configured to handle:
+- `main` is protected - no direct pushes
+- Create feature branches from `dev`
+- Merge to `dev` first, then `dev` → `main` via PR
 
-- **Current Setup**: Node modules, package manager files, IDE settings, OS files
-- **Next.js**: Build outputs (`.next/`, `out/`), TypeScript artifacts
-- **Supabase**: Local Supabase directories, function caches, temporary files
-- **Vercel**: Deployment artifacts and configuration
-- **Environment Variables**: All `.env` variants for different environments
-- **Development Tools**: Cache directories, debug logs, test coverage
+### Commit Format
 
-This ensures sensitive data and build artifacts never make it into version control.
+Commits are validated by commitlint. Format: `type: description`
 
-## Coding Rules
+| Type       | Description             |
+| ---------- | ----------------------- |
+| `feat`     | New feature             |
+| `fix`      | Bug fix                 |
+| `chore`    | Maintenance task        |
+| `refactor` | Code refactoring        |
+| `docs`     | Documentation only      |
+| `test`     | Adding/updating tests   |
+| `ci`       | CI/CD changes           |
+| `perf`     | Performance improvement |
 
-### Code Style
+Examples:
 
-- Use **Prettier** for consistent formatting (runs automatically on commit via lint-staged)
-- Follow language-specific best practices and conventions
-- Write self-documenting code with clear variable and function names
-- Comment complex logic, but prefer refactoring over excessive comments
+```bash
+git commit -m "feat: add user authentication"
+git commit -m "fix: resolve login timeout issue"
+git commit -m "chore: update dependencies"
+```
 
-### Testing
+### PR Workflow
 
-- Write tests for new features and bug fixes
-- Ensure all tests pass before creating a PR
-- Include test updates in your PR checklist
+1. Create feature branch from `dev`
+2. Make changes with tests
+3. Run validation: `pnpm lint && pnpm type-check && pnpm test`
+4. Create changeset (if needed): `pnpm changeset`
+5. Push and create PR
+6. CI validates automatically
+7. Get review and merge
 
-### Documentation
+## Project Structure
 
-- Update README when adding significant features or changing setup steps
-- Document API endpoints, environment variables, and configuration options
-- Include JSDoc comments for public functions and complex logic
+```
+venture-template/
+├── src/
+│   └── lib/              # Utility functions
+│       └── __tests__/    # Unit tests
+├── docs/
+│   └── adr/              # Architecture Decision Records
+├── .github/
+│   └── workflows/        # GitHub Actions
+├── .changeset/           # Version changesets
+├── CLAUDE.md             # Claude Code instructions
+├── AGENTS.md             # AI agent instructions
+└── [config files]
+```
 
-### Security
+## Adding Your Next.js App
 
-- Never commit API keys, secrets, or credentials
-- Use environment variables for all sensitive configuration
-- Review dependencies regularly for security vulnerabilities
-- Follow principle of least privilege for API keys and database access
+This template is tooling-only. To add your Next.js application:
 
-## Tech Stack
+```bash
+# Option 1: Create new Next.js app in this directory
+pnpm create next-app . --typescript --tailwind --eslint --app --src-dir
 
-This template is designed to support:
+# Option 2: Copy your existing Next.js app
+# (merge package.json dependencies manually)
+```
 
-- **Frontend**: Next.js (React framework)
-- **Backend/Database**: Supabase (PostgreSQL + Auth + Storage)
-- **Deployment**: Vercel
-- **Styling**: TailwindCSS (recommended)
-- **Type Safety**: TypeScript (recommended)
+## Architecture Decisions
 
-You're free to adapt the stack to your project's needs, but the template is optimized for this combination.
+Major decisions are documented in `docs/adr/`. To add a new decision:
 
-## Support
+1. Copy the template: `cp docs/adr/TEMPLATE.md docs/adr/NNNN-title.md`
+2. Fill in the details
+3. Include in your PR
 
-For questions or issues with this template, open an issue or reach out to the platform team.
+## CI/CD
+
+GitHub Actions automatically run on PRs to `main` and `dev`:
+
+- **Lint**: ESLint + Prettier validation
+- **Type Check**: TypeScript compilation
+- **Test**: Vitest unit tests
+- **Secret Scan**: Gitleaks secret detection
+- **Changeset Check**: Warns if no changeset for versioned changes
+
+### Local CI Testing (Optional)
+
+You can run GitHub Actions locally using [nektos/act](https://github.com/nektos/act):
+
+```bash
+# Install
+brew install act  # macOS
+# or: scoop install act (Windows)
+
+# List available workflows
+act -l
+
+# Run CI workflow locally
+act pull_request
+
+# Run specific job
+act -j validate
+```
+
+**Note**: act requires Docker and supports ~79% of GitHub Actions features. It's optional but useful for iterating on workflows before pushing.
+
+## Security
+
+### Secret Scanning
+
+Every commit is scanned for secrets using [Gitleaks](https://github.com/gitleaks/gitleaks):
+
+- API keys (Supabase, Vercel, Stripe, etc.)
+- Authentication tokens
+- Private keys
+- High-entropy strings
+
+**If blocked**: Remove the secret, use environment variables, and update `.env.example`.
+
+**False positive?** Add `// gitleaks:allow` inline or update `.gitleaks.toml`.
+
+### Environment Variables
+
+- Use `.env.local` for local development (gitignored)
+- Use `.env.example` to document required variables (committed)
+- Never commit real secrets
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## AI Assistance
+
+This template is optimized for AI-assisted development:
+
+- **CLAUDE.md**: Instructions for Claude Code
+- **AGENTS.md**: Vendor-neutral AI agent instructions
+
+These files provide context, patterns, and boundaries to help AI assistants write high-quality code that matches project conventions.

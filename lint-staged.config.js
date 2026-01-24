@@ -1,7 +1,7 @@
 /** @type {import('lint-staged').Config} */
 const config = {
-  // TypeScript/JavaScript files
-  "*.{js,jsx,ts,tsx}": ["prettier --write"],
+  // TypeScript/JavaScript files - lint then format
+  "*.{js,jsx,ts,tsx}": ["eslint --fix", "prettier --write"],
 
   // Styles
   "*.{css,scss}": ["prettier --write"],
