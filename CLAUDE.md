@@ -60,6 +60,14 @@ pnpm secrets:scan     # Scan entire codebase for secrets
 3. Run `pnpm test` - ensure all pass
 4. Create changeset if needed: `pnpm changeset`
 
+**Git Hooks (automated):**
+
+- `pre-commit`: Runs Gitleaks secret scan + lint-staged
+- `pre-push`: Runs GitHub Actions locally via act (if installed)
+- `commit-msg`: Validates commit message format
+
+Skip hooks if needed: `SKIP=act git push` or `SKIP=gitleaks git commit -m "msg"`
+
 ## Code Style
 
 **TypeScript Strict Mode**: Always enabled. No `any` without justification.

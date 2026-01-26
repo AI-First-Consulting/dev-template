@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 .pnp
 .pnp.js
 
@@ -44,6 +45,9 @@ lerna-debug.log*
 .env.test.local
 .env.production.local
 .env*.local
+
+# act secrets (local GitHub Actions simulation)
+.secrets
 
 # Supabase
 .supabase/

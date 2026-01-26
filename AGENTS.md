@@ -28,6 +28,9 @@ pnpm changeset         # Create version changeset
 - Config: Root directory (`*.config.{js,ts,json}`)
 - Documentation: `docs/`
 - CI/CD: `.github/workflows/`
+- Git hooks: `.husky/` (pre-commit, pre-push, commit-msg)
+- Local CI config: `.actrc`, `.actignore`, `.secrets` (gitignored)
+- Secret scanning: `.gitleaks.toml`
 
 ## Code Patterns
 
@@ -103,6 +106,19 @@ Examples:
 - chore: update dependencies
 ```
 
+### Git Hooks (automated)
+
+- **pre-commit**: Runs Gitleaks secret scan + lint-staged (ESLint, Prettier)
+- **pre-push**: Runs GitHub Actions locally via act (if Docker + act installed)
+- **commit-msg**: Validates commit message format via commitlint
+
+Skip hooks if needed:
+
+```bash
+SKIP=gitleaks git commit -m "msg"   # Skip secret scan
+SKIP=act git push                    # Skip local CI
+```
+
 ## Boundaries
 
 ### Safe Actions (no approval needed)
@@ -164,6 +180,11 @@ Examples:
 - Husky, lint-staged, commitlint (git hooks)
 - Changesets (versioning)
 - Gitleaks (secret scanning)
+
+### Optional External Tools
+
+- **act** + **Docker**: Local GitHub Actions simulation (pre-push hook)
+- Install: `brew install act` (macOS), requires Docker Desktop
 
 ### Adding Dependencies
 
