@@ -10,6 +10,7 @@ description = "Allowlist for false positives and test data"
 paths = [
   '''\.env\.example$''',
   '''\.env\.local\.example$''',
+  '''\.secrets\.example$''',
   '''node_modules/''',
   '''\.next/''',
   '''\.vercel/''',
@@ -30,7 +31,9 @@ regexes = [
   '''sk_test_''',
   '''pk_test_''',
   '''127\.0\.0\.1''',
-  '''localhost'''
+  '''localhost''',
+  '''x{10,}''',
+  '''X{10,}'''
 ]
 
 # Custom Supabase detection
