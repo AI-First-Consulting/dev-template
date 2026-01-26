@@ -8,9 +8,10 @@ A production-ready startup template optimized for Next.js + Supabase + Vercel wi
 - **Type Safety**: TypeScript strict mode
 - **Testing**: Vitest + React Testing Library
 - **CI/CD**: GitHub Actions for PR validation
+- **Local CI**: Pre-push hook runs GitHub Actions locally via [act](https://github.com/nektos/act)
 - **Git Workflow**: Husky hooks + commitlint for consistent commits
 - **Versioning**: Changesets for semantic versioning
-- **Security**: Gitleaks secret scanning on every commit
+- **Security**: Gitleaks secret scanning on every commit and push
 - **AI-Ready**: CLAUDE.md + AGENTS.md for AI coding assistants
 
 ## Quick Start
@@ -103,7 +104,12 @@ venture-template/
 │   └── adr/              # Architecture Decision Records
 ├── .github/
 │   └── workflows/        # GitHub Actions
+├── .husky/               # Git hooks (pre-commit, pre-push, commit-msg)
 ├── .changeset/           # Version changesets
+├── .actrc                # act configuration for local CI
+├── .actignore            # Files excluded from act container
+├── .gitleaks.toml        # Secret scanning rules
+├── .secrets.example      # Template for local act secrets
 ├── CLAUDE.md             # Claude Code instructions
 ├── AGENTS.md             # AI agent instructions
 └── [config files]
@@ -139,26 +145,74 @@ GitHub Actions automatically run on PRs to `main` and `dev`:
 - **Secret Scan**: Gitleaks secret detection
 - **Changeset Check**: Warns if no changeset for versioned changes
 
-### Local CI Testing (Optional)
+### Local CI Testing with act (Optional)
 
-You can run GitHub Actions locally using [nektos/act](https://github.com/nektos/act):
+This template includes a **pre-push hook** that automatically runs GitHub Actions locally using [nektos/act](https://github.com/nektos/act) before pushing. This catches CI failures early, saving time and avoiding failed builds.
+
+#### Setup
+
+1. **Install Docker** (required):
+   - [Docker Desktop](https://www.docker.com/products/docker-desktop/) for macOS/Windows
+   - `sudo apt install docker.io` for Linux
+
+2. **Install act**:
+
+   ```bash
+   # macOS
+   brew install act
+
+   # Windows
+   scoop install act
+   # or: choco install act-cli
+
+   # Linux
+   curl -s https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
+   ```
+
+3. **Configure secrets** (optional, for full Gitleaks support):
+
+   ```bash
+   cp .secrets.example .secrets
+   # Edit .secrets with your tokens
+   ```
+
+4. **First run** - act will prompt to select an image size:
+   - Choose **medium** for good compatibility vs. download size
+   - The `.actrc` file pre-configures sensible defaults
+
+#### Usage
+
+The pre-push hook runs automatically:
 
 ```bash
-# Install
-brew install act  # macOS
-# or: scoop install act (Windows)
+git push  # act runs CI checks before push
+```
+
+Manual commands:
+
+```bash
+# Run full CI workflow
+act push
+
+# Run specific job
+act -j validate
 
 # List available workflows
 act -l
 
-# Run CI workflow locally
-act pull_request
-
-# Run specific job
-act -j validate
+# Dry run (show what would run)
+act -n
 ```
 
-**Note**: act requires Docker and supports ~79% of GitHub Actions features. It's optional but useful for iterating on workflows before pushing.
+#### Skipping Local CI
+
+If you need to bypass the local CI check:
+
+```bash
+SKIP=act git push
+```
+
+**Note**: act supports ~79% of GitHub Actions features. Some complex actions may behave differently locally. If local CI fails but you're confident the code is correct, you can skip and let GitHub Actions run the authoritative check.
 
 ## Security
 

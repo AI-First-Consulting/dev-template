@@ -9,6 +9,37 @@ Thank you for contributing to this project!
 3. Install dependencies: `pnpm install`
 4. Create a branch: `git checkout -b feat/your-feature`
 
+### Optional: Local CI with act
+
+This repository includes a pre-push hook that runs GitHub Actions locally using [act](https://github.com/nektos/act). This catches CI failures before pushing, saving time and avoiding failed builds.
+
+**Setup:**
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (required for act)
+2. Install act:
+   ```bash
+   brew install act        # macOS
+   scoop install act       # Windows
+   # See https://github.com/nektos/act#installation for Linux
+   ```
+3. (Optional) Copy secrets for full Gitleaks support:
+   ```bash
+   cp .secrets.example .secrets
+   # Edit .secrets with your GitHub token
+   ```
+
+**Usage:**
+
+The pre-push hook runs automatically on `git push`. If act or Docker isn't available, it will warn but allow the push to continue.
+
+```bash
+git push                  # Runs local CI automatically
+SKIP=act git push         # Skip local CI if needed
+act push -j validate      # Run manually
+```
+
+**Note:** act supports ~79% of GitHub Actions features. See README for more details.
+
 ## Code Standards
 
 ### Before Submitting
